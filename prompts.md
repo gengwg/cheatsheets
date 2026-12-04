@@ -137,6 +137,31 @@ Ask me only when your input is genuinely necessary—for example, when a decisio
 Otherwise, keep going without seeking repeated confirmation. When finished, give me a concise summary of the outcome, important assumptions you made, and anything that still needs my attention.
 ```
 
+## Session Audit for skills
+
+```
+    Audit this session for follow-ups. Stay read-only until I say go.
+
+    1. Personal skills (github.com/gengwg/skills, plus my hooks in ~/dotfiles/claude/hooks):
+       which ones would have prevented a mistake, a correction or a rediscovery in this
+       session? Check the current main branch first, so you don't propose a lesson
+       that's already there. For each one, give the skill or file, the evidence
+       (when it happened and what went wrong), and the exact change, in one line.
+       Skip anything that's general knowledge or that my CLAUDE.md already covers.
+    
+    2. Upstream (bugs, missing features, docs gaps in the open-source tools we used):
+       reproduce each one on the version we run, check whether the latest release or
+       main still has it, and search the project's issues and PRs for duplicates.
+       Also tell me the current state of any issue or PR we already filed.
+       For each one: repo, a one-line title, the repro, and the duplicate-search result.
+
+    Keep it short: a table for each section, then numbered decisions for me
+    (for example "open PR for X", "file issue Y"). Scrub anything that goes public:
+    no employer, customer, cluster or host names. Write nothing outside tmp/
+    until I approve.
+```
+
+
 ## Multi-model workflows
 
 - Gemini is a good reviewer. Use it to review Claude's plans and code.
