@@ -61,3 +61,12 @@ To restore Firefox's address bar behavior so it automatically selects the top UR
 - Also verify these related settings:
  * `browser.urlbar.suggest.history` → **`true`**
  * `browser.urlbar.suggest.bookmarks` → **`true`**
+
+### Web app stuck on the loading skeleton (e.g. Notion)
+
+If a site loads fine in a private window but hangs on grey placeholder bars in a normal one, its stored site data (cache, IndexedDB, local file storage) is stale or corrupt.
+
+1. Click the shield icon left of the URL > **Clear cookies and site data…**, or go to `about:preferences#privacy` > **Cookies and Site Data** > **Manage Data…**, search the domain, **Remove All Shown**.
+2. Reload and log in again.
+
+The site may switch back to its default language afterwards; reset it in the app's settings. If clearing data doesn't help, disable the ad blocker for that site.
