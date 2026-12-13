@@ -10,6 +10,7 @@ https://necessary-eucalyptus-012.notion.site/Slack-Cheat-Sheet-Essential-Shortcu
 - `/mute #channel`
 - `/leave #channel`
 - `/search [keyword]`
+- `/drafts` to open Drafts & sent
 
 (Keyboard shortcuts moved to the section below.)
 
@@ -24,6 +25,7 @@ Linux/Windows use `Ctrl`; on macOS swap in `Cmd`. `Ctrl + /` opens Slack's own f
 | Shortcut | Action |
 |---|---|
 | `Ctrl + K` | Quick switcher — jump to any channel/DM by typing |
+| `Ctrl + K`, then type `Drafts & sent` | Open Drafts & sent (there is no dedicated shortcut) |
 | `Ctrl + <number>` | Switch between workspaces |
 | `Ctrl + Shift + 1` | Return to the Home tab from Activity/DMs/More (on macOS: `Ctrl + 1` — `Cmd + 1` is reserved for switching to your first workspace) |
 | `Ctrl + G` | Search |
