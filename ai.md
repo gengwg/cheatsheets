@@ -98,6 +98,15 @@ The model is the soul of an agent.
 
 A harness lets an agent understand its environment, use tools, and keep working in real-world settings.
 
+## Agent orchestration
+
+lead agent
+sub agent
+agent tree
+
+agent swarm + /goal
+
+
 ## Metrics:
 - TTFT
 - E2E latency
