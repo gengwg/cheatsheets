@@ -31,14 +31,15 @@ sudo cp minikube /usr/local/bin && rm minikube
 https://kubernetes.io/docs/tasks/tools/install-kubectl/
 
 ```
-# packages.cloud.google.com is gone; pkgs.k8s.io has one repo per minor version
+# packages.cloud.google.com is gone; pkgs.k8s.io has one repo per minor version,
+# so set v1.38 below to the one you want
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
-baseurl=https://pkgs.k8s.io/core:/stable:/v1.36/rpm/
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.38/rpm/
 enabled=1
 gpgcheck=1
-gpgkey=https://pkgs.k8s.io/core:/stable:/v1.36/rpm/repodata/repomd.xml.key
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.38/rpm/repodata/repomd.xml.key
 EOF
 
 yum install -y kubectl

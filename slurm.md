@@ -139,16 +139,18 @@ Unable to undrain some nodes:
 slurm_update error: Invalid node state specified
 ```
 
-The node is still draining (jobs running), so it cannot be set to IDLE. Clear the drain with RESUME:
-
-```
-scontrol update NodeName=node1 State=RESUME
-```
+The node is still draining (`drng`: jobs running), so it cannot be set to IDLE:
 
 ```
 # sinfo --node node1 -p MyTeam
 PARTITION    AVAIL  TIMELIMIT  NODES  STATE NODELIST
 MyTeam     up   infinite      1   drng node1
+```
+
+Clear the drain with RESUME:
+
+```
+scontrol update NodeName=node1 State=RESUME
 ```
 
 ### Job in RH state with JobHoldMaxRequeue reason

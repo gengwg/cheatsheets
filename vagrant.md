@@ -123,8 +123,6 @@ Follow the instructions here:
 Go to: System Preferences → Security & Privacy → General . 
 Click on 'lock to make changes' and allow Oracle.
 
-![general](Screenshot_2019-12-27_20.16.47.png)
-
 Then run again:
 
 ```
