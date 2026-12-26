@@ -3,15 +3,7 @@
 ```
 # nvidia-smi -pm 1
 Persistence mode is already Enabled for GPU 00000000:12:00.0.
-Persistence mode is already Enabled for GPU 00000000:13:00.0.
-Persistence mode is already Enabled for GPU 00000000:14:00.0.
-Persistence mode is already Enabled for GPU 00000000:48:00.0.
-Persistence mode is already Enabled for GPU 00000000:49:00.0.
-Persistence mode is already Enabled for GPU 00000000:89:00.0.
-Persistence mode is already Enabled for GPU 00000000:8A:00.0.
-Persistence mode is already Enabled for GPU 00000000:C0:00.0.
-Persistence mode is already Enabled for GPU 00000000:C1:00.0.
-Persistence mode is already Enabled for GPU 00000000:C2:00.0.
+...
 All done.
 ```
 
@@ -27,21 +19,7 @@ Uninstall 460 Driver:
 
 ```
 # nvidia-uninstall -ui=none --no-questions
-
-Welcome to the NVIDIA Software Installer for Unix/Linux
-
-Detected 80 CPUs online; setting concurrency level to 32.
-If you plan to no longer use the NVIDIA driver, you should make sure that no X screens are configured to use the NVIDIA X driver in your X configuration file. If you used nvidia-xconfig to  configure X, it may have created a backup of your original configuration. Would
-you like to run `nvidia-xconfig --restore-original-backup` to attempt restoration of the original X configuration file? (Answer: No)
-Parsing log file:
-  Parsing: [##############################] 100%
-Validating previous installation:
-  Validating: [##############################] 100%
-Uninstalling NVIDIA Accelerated Graphics Driver for Linux-x86_64 (1.0-4603203 (460.32.03)):
-  Uninstalling: [##############################] 100%
-Running depmod and ldconfig:
-done.
-
+...
 Uninstallation of existing driver: NVIDIA Accelerated Graphics Driver for Linux-x86_64 (460.32.03) is complete.
 ```
 
@@ -65,90 +43,7 @@ Install:
 # chmod +x /tmp/NVIDIA-Linux-x86_64-470.63.01.run
 # /tmp/NVIDIA-Linux-x86_64-470.63.01.run --dkms --ui=none --no-questions
 # /tmp/NVIDIA-Linux-x86_64-470.63.01.run --no-questions --accept-license --ui=none --dkms
-Verifying archive integrity... OK
-Uncompressing NVIDIA Accelerated Graphics Driver for Linux-x86_64 470.63.                                                                                                                     01........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
-
-Welcome to the NVIDIA Software Installer for Unix/Linux
-
-Detected 80 CPUs online; setting concurrency level to 32.
-Installing NVIDIA driver version 470.63.01.
-There appears to already be a driver installed on your system (version: 470.63.01).  As part of installing this driver (version: 470.63.01), the existing driver will be uninstalled.  Are    you sure you want to continue? (Answer: Continue installation)
-Would you like to register the kernel module sources with DKMS? This will allow DKMS to automatically build a new module, if you install a different kernel later. (Answer: Yes)
-
-WARNING: nvidia-installer was forced to guess the X library path '/usr/lib64' and X module path '/usr/lib64/xorg/modules'; these paths were not queryable from the system.  If X fails to     find the NVIDIA X driver module, please install the `pkg-config` utility and the
-         X.Org SDK/development package for your distribution and reinstall the driver.
-
-Install NVIDIA's 32-bit compatibility libraries? (Answer: Yes)
-Uninstalling the previous installation with /bin/nvidia-uninstall.
-An incomplete installation of libglvnd was found. All of the essential libglvnd libraries are present, but one or more optional components are missing. Do you want to install a full copy of libglvnd? This will overwrite any existing libglvnd libraries. (Answer: Don't
-install libglvnd files)
-Skipping GLVND file: "libOpenGL.so.0"
-Skipping GLVND file: "libOpenGL.so"
-Skipping GLVND file: "libGLESv1_CM.so.1.2.0"
-Skipping GLVND file: "libGLESv1_CM.so.1"
-Skipping GLVND file: "libGLESv1_CM.so"
-Skipping GLVND file: "libGLESv2.so.2.1.0"
-Skipping GLVND file: "libGLESv2.so.2"
-Skipping GLVND file: "libGLESv2.so"
-Skipping GLVND file: "libGLdispatch.so.0"
-Skipping GLVND file: "libGLX.so.0"
-Skipping GLVND file: "libGLX.so"
-Skipping GLVND file: "libGL.so.1.7.0"
-Skipping GLVND file: "libGL.so.1"
-Skipping GLVND file: "libGL.so"
-Skipping GLVND file: "libEGL.so.1.1.0"
-Skipping GLVND file: "libEGL.so.1"
-Skipping GLVND file: "libEGL.so"
-Skipping GLVND file: "./32/libOpenGL.so.0"
-Skipping GLVND file: "libOpenGL.so"
-Skipping GLVND file: "./32/libGLdispatch.so.0"
-Skipping GLVND file: "./32/libGLESv2.so.2.1.0"
-Skipping GLVND file: "libGLESv2.so.2"
-Skipping GLVND file: "libGLESv2.so"
-Skipping GLVND file: "./32/libGLESv1_CM.so.1.2.0"
-Skipping GLVND file: "libGLESv1_CM.so.1"
-Skipping GLVND file: "libGLESv1_CM.so"
-Skipping GLVND file: "./32/libGL.so.1.7.0"
-Skipping GLVND file: "libGL.so.1"
-Skipping GLVND file: "libGL.so"
-Skipping GLVND file: "./32/libGLX.so.0"
-Skipping GLVND file: "libGLX.so"
-Skipping GLVND file: "./32/libEGL.so.1.1.0"
-Skipping GLVND file: "libEGL.so.1"
-Skipping GLVND file: "libEGL.so"
-Searching for conflicting files:
-  Searching: [##############################] 100%
-Installing 'NVIDIA Accelerated Graphics Driver for Linux-x86_64' (470.63.01):
-  Installing: [####                          ]  10%
-ERROR: Unable to backup directory '/usr/lib64/libnvidia-rtcore.so.470.63.01'.
-
-  Installing: [####                          ]  10%
-ERROR: Unable to backup directory '/usr/lib64/libnvoptix.so.470.63.01'.
-
-  Installing: [#######################       ]  75%
-ERROR: Unable to create '/usr/lib64/libnvidia-rtcore.so.470.63.01' for copying (Is a directory)
-
-  Installing: [#######################       ]  75%
-ERROR: Unable to create '/usr/lib64/libnvoptix.so.470.63.01' for copying (Is a directory)
-
-  Installing: [##############################] 100%
-Driver file installation is complete.
-Installing DKMS kernel module:
-  Adding to DKMS: [##############################] 100%
-Running post-install sanity check:
-  Checking: [#######################       ]  76%
-WARNING: The installed file '/usr/lib64/libnvidia-rtcore.so.470.63.01' is not of the correct filetype.
-
-  Checking: [#######################       ]  76%
-WARNING: The installed file '/usr/lib64/libnvoptix.so.470.63.01' is not of the correct filetype.
-
-  Checking: [##############################] 100%
-Post-install sanity check failed.
-Running runtime sanity check:
-  Checking: [##############################] 100%
-Runtime sanity check passed.
-Would you like to run the nvidia-xconfig utility to automatically update your X configuration file so that the NVIDIA X driver will be used when you restart X?  Any pre-existing X           configuration file will be backed up. (Answer: No)
-
+...
 Installation of the NVIDIA Accelerated Graphics Driver for Linux-x86_64 (version: 470.63.01) is now complete.  Please update your xorg.conf file as appropriate; see the file /usr/share/doc/ NVIDIA_GLX-1.0/README.txt for details.
 ```
 
@@ -163,7 +58,7 @@ Failed to initialize NVML: Driver/library version mismatch
 
 Root cause: The kernel modules were being embedded inside the compressed kernel image, then being loaded early in the boot process. These embedded, but outdated modules, would then prevent the correct, and newly installed/compiled standalone module files from being loaded. 
 
-Folow [here](https://stackoverflow.com/questions/70276412/how-to-fix-nvrm-api-mismatch-between-client-version-and-kernel-module-version) to fix it.
+Follow [here](https://stackoverflow.com/questions/70276412/how-to-fix-nvrm-api-mismatch-between-client-version-and-kernel-module-version) to fix it.
  
 You can confirm this by the following. Looks it's still loaded the 470.103 driver:
 
@@ -218,42 +113,7 @@ Mon Feb  6 15:15:56 2023
 | 33%   18C    P8    16W / 260W |      1MiB / 48601MiB |      0%      Default |
 |                               |                      |                  N/A |
 +-------------------------------+----------------------+----------------------+
-|   1  Quadro RTX 8000     On   | 00000000:13:00.0 Off |                  Off |
-| 33%   18C    P8    13W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   2  Quadro RTX 8000     On   | 00000000:14:00.0 Off |                  Off |
-| 33%   20C    P8     7W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   3  Quadro RTX 8000     On   | 00000000:48:00.0 Off |                  Off |
-| 33%   19C    P8    11W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   4  Quadro RTX 8000     On   | 00000000:49:00.0 Off |                  Off |
-| 33%   18C    P8     5W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   5  Quadro RTX 8000     On   | 00000000:89:00.0 Off |                  Off |
-| 33%   18C    P8     8W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   6  Quadro RTX 8000     On   | 00000000:8A:00.0 Off |                  Off |
-| 33%   19C    P8    14W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   7  Quadro RTX 8000     On   | 00000000:C0:00.0 Off |                  Off |
-| 33%   18C    P8     6W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   8  Quadro RTX 8000     On   | 00000000:C1:00.0 Off |                  Off |
-| 34%   18C    P8    10W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-|   9  Quadro RTX 8000     On   | 00000000:C2:00.0 Off |                  Off |
-| 34%   18C    P8     9W / 260W |      1MiB / 48601MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
+...
 
 +-----------------------------------------------------------------------------+
 | Processes:                                                                  |
@@ -308,12 +168,12 @@ Legend:
 The GPUs that have an affinity with CPU 48 are:
 0, 1
 
-[root@ash6-hpccdgx-node0009 ~]# nvidia-smi topo -c 222
+# nvidia-smi topo -c 222
 The GPUs that have an affinity with CPU 222 are:
 6, 7
 ```
 
-For comparision, DGX1 uses both NUMA nodes.
+For comparison, DGX1 uses both NUMA nodes.
 
 
 ```
@@ -358,8 +218,8 @@ System Information
 	Manufacturer: NVIDIA
 	Product Name: DGXA100 920-23687-2531-001
 	Version: v1.0
-	Serial Number: 1571620610013
-	UUID: 9f9ffb35-ff5c-03d3-1000-bfde6aa63a00
+	Serial Number: <serial>
+	UUID: <uuid>
 	Wake-up Type: Power Switch
 	SKU Number: Default string
 	Family: DGXA100
@@ -375,7 +235,7 @@ Chassis Information
 	Type: Rack Mount Chassis
 	Lock: Not Present
 	Version: 920-23687-2531-001 # <--------------
-	Serial Number: 1574220000007
+	Serial Number: <serial>
 	Asset Tag: 00000000000000000000000000000000
 	Boot-up State: Safe
 	Power Supply State: Safe
@@ -395,14 +255,14 @@ or
  Board Mfg Date        : Mon Aug  8 05:13:00 2022
  Board Mfg             : NVIDIA
  Board Product         : DGXA100
- Board Serial          : 5550690100092246NA
+ Board Serial          : <serial>
  Board Part Number     : 555.06901.0009
  Board Extra           : 01
  Product Manufacturer  : NVIDIA
  Product Name          : DGXA100
  Product Part Number   : 920-23687-2531-001
  Product Version       : v1.0
- Product Serial        : 1571620610013
+ Product Serial        : <serial>
 
 ## PowerEdge T-XE8545
 
@@ -418,8 +278,8 @@ System Information
 	Manufacturer: Dell Inc.
 	Product Name: PowerEdge T-XE8545
 	Version: Not Specified 
-	Serial Number: DW4SFT3
-	UUID: 4c4c4544-0057-3410-8053-c4c04f465433
+	Serial Number: <serial>
+	UUID: <uuid>
 	Wake-up Type: Power Switch
 	SKU Number: SKU=0A2D;ModelName=PowerEdge T-XE8545
 	Family: PowerEdge
@@ -435,7 +295,7 @@ Chassis Information
 	Type: Rack Mount Chassis
 	Lock: Present
 	Version: Not Specified	# <------
-	Serial Number: DW4SFT3
+	Serial Number: <serial>
 	Asset Tag: Not Specified
 	Boot-up State: Safe
 	Power Supply State: Safe
@@ -451,12 +311,12 @@ Chassis Information
  Board Mfg Date        : Mon Jun  6 13:38:00 2022
  Board Mfg             : DELL
  Board Product         : PowerEdge T-XE8545
- Board Serial          : MXWSJ00263003M
+ Board Serial          : <serial>
  Board Part Number     : 0446PMA01
  Product Manufacturer  : DELL
  Product Name          : PowerEdge T-XE8545
  Product Version       : 01
- Product Serial        : DW4SFT3
+ Product Serial        : <serial>
  Product Asset Tag     :
 ```
 
@@ -470,7 +330,7 @@ HBM (High Bandwidth Memory) is a type of VRAM (Video Random Access Memory), spec
 --------------
 fall off the bus: GPU becoming unresponsive to the PCIe bus
 
-NVL72 is a rack scale system that unifies 72 Blackwell GPUs and 36 Grece CPUs into a single NVlink domain.
+NVL72 is a rack scale system that unifies 72 Blackwell GPUs and 36 Grace CPUs into a single NVlink domain.
 
 ## A100
 

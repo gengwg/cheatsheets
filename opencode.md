@@ -43,7 +43,7 @@ These notes use OpenCode 2.2.5. The leader key is `Ctrl+X`: press and release it
 The arrays retain OpenCode's default shortcuts and add the leader alternatives. The leader-based bindings avoid relying on `Ctrl+Tab` or `Alt+Up`/`Alt+Down` in Terminator.
 
 
-## Authenticat MCPs using interactive OAuth
+## Authenticate MCPs using interactive OAuth
 
 ```
 opencode mcp auth notion
@@ -151,7 +151,7 @@ Verify all connected:
 │      npx -y @upstash/context7-mcp
 │
 ●  ✓ filesystem connected
-│      npx -y @modelcontextprotocol/server-filesystem /home/gengwg/Aranya
+│      npx -y @modelcontextprotocol/server-filesystem /home/gengwg/myfiles
 │
 ●  ✓ pdf connected
 │      npx -y @modelcontextprotocol/server-pdf --stdio

@@ -225,7 +225,7 @@ In Vagrantfile, add:
 Providers, such as VirtualBox, VMWare, Amazon AWS, and Digital Ocean, are the services where your virtual environment will be created and hosted. 
 Provisioners are tools that allow you to quickly configure your server to your exact requirements. The two most common provisioners used with Vagrant are Puppet and Chef.
 -------
-vgeng@vgeng:~/vagrant/mzbox$ vagrant init mzcentos7 http://boxes.addsrv.com/centos71-mz-puppet3.8.1-1.0.18.box
+vgeng@vgeng:~/vagrant/mzbox$ vagrant init mzcentos7 http://boxes.example.com/centos71-mz-puppet3.8.1-1.0.18.box
 vgeng@vgeng:~/vagrant/mzbox$ vagrant up
 ------------------
 8/19/15
@@ -234,7 +234,7 @@ Host key verification failed.
 fatal: The remote end hung up unexpectedly
 ===>
 [vagrant@localhost ~]$ sudo cat /root/.ssh/config
-Host gitlab.addsrv.com
+Host gitlab.example.com
   StrictHostKeyChecking no
 
 The SSH key of the git server is not known/trusted. When you clone the repo manually on the VM, you get a prompt asking to verify the fingerprint, right?
@@ -270,7 +270,7 @@ root@repo-1-001:/repodata/repo/boxes/public# wget https://googledrive.com/host/0
 
 # boxes location
 vgeng@vgeng:~$ ls .vagrant.d/boxes/
-vgeng@vgeng:~$ ls .vagrant.d/boxes/http\:-VAGRANTSLASH--VAGRANTSLASH-boxes.addsrv.com-VAGRANTSLASH-centos71-mz-puppet3.8.1-1.0.18.box/0/virtualbox/
+vgeng@vgeng:~$ ls .vagrant.d/boxes/http\:-VAGRANTSLASH--VAGRANTSLASH-boxes.example.com-VAGRANTSLASH-centos71-mz-puppet3.8.1-1.0.18.box/0/virtualbox/
 Vagrantfile         box.ovf             centos71-disk1.vmdk metadata.json
 --------------------------
 Vagrant experienced a version conflict with some installed plugins!

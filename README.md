@@ -22,6 +22,7 @@ optimized for fast lookup over long-form documentation.
 [/proc](proc.txt) ·
 [ext4 / partitioning](ext4.md) ·
 [UEFI](uefi.md) ·
+[Beelink](beelink.md) ·
 [IPMI](ipmi.md) ·
 [RPM](rpm.md) ·
 [FPM (packaging)](fpm.md) ·
@@ -80,6 +81,7 @@ optimized for fast lookup over long-form documentation.
 
 [Network](network.md) ·
 [DNS](dns.md) ·
+[nmap](nmap.md) ·
 [SSH](ssh.md) ·
 [SSL](ssl.md) ·
 [OpenSSL](openssl.md) ·
@@ -98,9 +100,11 @@ optimized for fast lookup over long-form documentation.
 
 [AI](ai.md) ·
 [ChatGPT / LLM APIs](chatgpt.md) ·
+[Claude Code](claude.md) ·
+[OpenCode](opencode.md) ·
+[DeepSeek Harness](deepseek.md) ·
 [Prompts](prompts.md) ·
 [GPU](gpu.md) ·
-[NVIDIA A100](a100.md) ·
 [PyTorch (2024)](pytorch2024.md)
 
 ### Business & Analytics
@@ -127,6 +131,7 @@ optimized for fast lookup over long-form documentation.
 [Firefox](firefox.md) ·
 [GNOME](gnome.md) ·
 [Nextcloud](nextcloud.md) ·
+[Notion](notion.md) ·
 [Excel](excel.md) ·
 [Lucidchart](lucidchart.md) ·
 [Keeper](keeper.md) ·
@@ -150,7 +155,7 @@ Topics that grew large enough to live in their own repos:
 
 ## Usage
 
-All cheatsheets are plain Markdown. Browse on GitHub, or clone:
+All cheatsheets are plain Markdown or text. Browse on GitHub, or clone:
 
 ```bash
 git clone https://github.com/gengwg/cheatsheets.git
