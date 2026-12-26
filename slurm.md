@@ -139,12 +139,18 @@ Unable to undrain some nodes:
 slurm_update error: Invalid node state specified
 ```
 
-This is due to all the nodes are in 'draining' state:
+The node is still draining (`drng`: jobs running), so it cannot be set to IDLE:
 
 ```
-[root@sea112-dgx1052 ~]# sinfo --node node1 -p MyTeam
+# sinfo --node node1 -p MyTeam
 PARTITION    AVAIL  TIMELIMIT  NODES  STATE NODELIST
 MyTeam     up   infinite      1   drng node1
+```
+
+Clear the drain with RESUME:
+
+```
+scontrol update NodeName=node1 State=RESUME
 ```
 
 ### Job in RH state with JobHoldMaxRequeue reason
@@ -209,7 +215,7 @@ SrunPortRange           = 50000-63000
 $ grep 7654321 /var/log/slurmctld.log
 [2023-05-16T20:36:02.304] sched: _slurm_rpc_allocate_resources JobId=7654321 NodeList=slurm3024 usec=15304
 [2023-05-17T09:42:18.444] _slurm_rpc_kill_job: REQUEST_KILL_JOB JobId=7654321 uid 12345678
-[2023-05-17T09:42:18.444] error: Security violation, REQUEST_KILL_JOB RPC for JobId=7654321 from uid 3316450
+[2023-05-17T09:42:18.444] error: Security violation, REQUEST_KILL_JOB RPC for JobId=7654321 from uid 12345678
 [2023-05-17T09:42:18.444] _slurm_rpc_kill_job: job_str_signal() JobId=7654321 sig 9 returned Access/permission denied
 [2023-05-17T15:18:53.603] _slurm_rpc_kill_job: REQUEST_KILL_JOB JobId=7654321 uid 0
 [2023-05-17T15:18:56.271] _slurm_rpc_complete_job_allocation: JobId=7654321 error Job/step already completing or completed
@@ -219,4 +225,4 @@ $ grep 7654321 /var/log/slurmctld.log
 
 - However, the kill job request encountered a security violation error, indicating that the user with uid 12345678 did not have the necessary access or permission to kill JobId=7654321. The error message from job_str_signal() suggests that the signal 9 (SIGKILL) was attempted, but the access/permission was denied.
 
-- Later, at 15:18:53 on May 17th, another kill job request was made for JobId=8241531, but this time by a user with uid 0. The user with uid 0 typically represents the root user or a system administrator.
+- Later, at 15:18:53 on May 17th, another kill job request was made for JobId=7654321, but this time by a user with uid 0. The user with uid 0 typically represents the root user or a system administrator.

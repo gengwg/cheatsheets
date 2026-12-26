@@ -4,7 +4,7 @@ Check all the services deployed in kubernetes:
 count by (service) (kube_service_info)
 ```
 
-Check all the services deployed in kubernetes:
+Check all the deployments in kubernetes:
 
 ```
 sum (kube_deployment_labels) by (deployment)

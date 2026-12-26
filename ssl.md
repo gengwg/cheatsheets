@@ -111,27 +111,10 @@ a security domain corresponds to a public key infrastructure (pki), the space wh
 an entity == client. person, machine, pod in a container env, or a service.
 
 - certificate: type 509 or ssh.. used by entity (users, services, and hosts) for transport layer tls authentication
-- cat token: entity uses this for application later authentication.
 
 certificates define identity. manage certs: distribution, renewals, revocation.
 
-graphapi for services.
-interngraph for users.
-
-cats usedto authenticate an external entity (client) to a resource (service) in prod.
-this requires opening token service to external connections in a secure way.
-
-cats only function to provide authentication at the application layer. while tls still provide confidentiality of communications at the transport layer.
-
-```
-client --> proxy --> ra --> ca
-```
-
-only certs and cat tokens are used for prod access (tls + application alyer authentication).
-other id proof used for id mgmtn (cer and cat provisioning).
-
-cat token is per request.
-ssl cert is per connection.
+application-layer tokens authenticate per request; tls certs authenticate per connection and keep the traffic confidential.
 
 ## authentication process
 

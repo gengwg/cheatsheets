@@ -117,7 +117,7 @@ session_name: dev
 
 # Every window/pane starts in this directory unless overridden per-window.
 # Change this to whatever project you're working on.
-start_directory: ~/Aranya/metarepo
+start_directory: ~/projects/myproject
 
 # Session-level tmux options (same names as in .tmux.conf).
 options:

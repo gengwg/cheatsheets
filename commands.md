@@ -28,20 +28,11 @@ $ echo ${USER^}
 Gengwg
 ```
 
-generate paste from command line
-
-```
-# need jf auth first
-cat /var/chef/outputs/chef.last.out | pastry
-# or-
-pastry < /var/chef/outputs/chef.last.out
-```
-
 get username from userid
 
 ```
-# getent passwd 3251333
-gengwg:*:3251333:100:Tom Geng:/home/gengwg:/bin/bash
+# getent passwd 1000
+gengwg:*:1000:100:My Name:/home/gengwg:/bin/bash
 ```
 
 show all versions of rpm package:
@@ -99,7 +90,7 @@ Memory Device
         Type Detail: Synchronous
         Speed: 2400 MHz
         Manufacturer: Samsung
-        Serial Number: 3697D2DC
+        Serial Number: <serial>
         Asset Tag: DIMM_A0_AssetTag
         Part Number: M393A4K40BB1-CRC
         Rank: 2
@@ -138,8 +129,8 @@ System Information
         Manufacturer: NVIDIA
         Product Name: DGX-1 with V100
         Version: v1.0
-        Serial Number: QTFCOU73900E8
-        UUID: 91BD6617-DA9D-E711-AB21-A81E84C47E67
+        Serial Number: <serial>
+        UUID: <uuid>
         Wake-up Type: Power Switch
         SKU Number: Default string
         Family: Default string
@@ -810,7 +801,7 @@ Command to resolve name using hosts file:
 ```
 ## ping
 $ ping google.com
-PING google.com(google.com (2401:db00:25ff:c83::)) 56 data bytes
+PING google.com(google.com (2607:f8b0:4005:813::200e)) 56 data bytes
 ^C
 --- google.com ping statistics ---
 2 packets transmitted, 0 received, 100% packet loss, time 1061ms
@@ -818,7 +809,7 @@ PING google.com(google.com (2401:db00:25ff:c83::)) 56 data bytes
 ## getent
 
 $ getent hosts google.com
-2401:db00:25ff:c83:: google.com
+2607:f8b0:4005:813::200e google.com
 ```
 
 Curl with timeout using the "-m" or "--max-time" option followed by the number of seconds.

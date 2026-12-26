@@ -81,7 +81,13 @@ Info: SOL payload already active on another session
 
 ===>
 
-Cold reset BMC:
+Close the stale session, then activate again:
+
+```
+$ ipmitool -I lanplus -H <oob ip> -U <oob user> -P <oob pass> sol deactivate
+```
+
+If it stays stuck, cold reset the BMC (the host keeps running):
 
 ```
 $ ipmitool -I lanplus -H <oob> -U <oob user> -P <oob pass>  bmc reset cold
@@ -181,7 +187,7 @@ Chassis Information
 	Type: Rack Mount Chassis
 	Lock: Not Present
 	Version: 920-23687-2530-000
-	Serial Number: 1574120000827
+	Serial Number: <serial>
 	Asset Tag: 00000000000000000000000000000000
 	Boot-up State: Safe
 	Power Supply State: Safe
@@ -193,21 +199,21 @@ Chassis Information
 	Contained Elements: 0
 	SKU Number: Default string
 
-[root@ash6-hpccdgx-node0011 ~]# sudo dmidecode -t chassis | grep Version
+# sudo dmidecode -t chassis | grep Version
 	Version: 920-23687-2530-000
    
-[root@ash6-hpccdgx-node0011 ~]# ipmitool fru print 0
+# ipmitool fru print 0
  Chassis Type          : Rack Mount Chassis
  Chassis Part Number   : 920-23687-2530-000
  Board Mfg Date        : Mon Dec  5 00:42:00 2022
  Board Mfg             : NVIDIA
  Board Product         : DGXA100
- Board Serial          : 5550690100092378AB
+ Board Serial          : <serial>
  Board Part Number     : 555.06901.0009
  Board Extra           : 01
  Product Manufacturer  : NVIDIA
  Product Name          : DGXA100
  Product Part Number   : 920-23687-2530-000
  Product Version       : v1.0
- Product Serial        : 1664421900024
+ Product Serial        : <serial>
 ```

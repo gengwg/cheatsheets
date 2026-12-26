@@ -16,7 +16,7 @@ Then the SLAAC was disabled completely and with that also the EUI-64 address
 # linux
 $ nc -vz theexample.com 443
 Ncat: Version 7.70 ( https://nmap.org/ncat )
-Ncat: Connected to 2a03:2880:fd44:xxxx:xxxx:xxxx:0::443.
+Ncat: Connected to 2001:db8:fd44:xxxx:xxxx:xxxx:0::443.
 Ncat: 0 bytes sent, 0 bytes received in 0.04 seconds.
 $ nc -vz google.com 443
 Ncat: Version 7.70 ( https://nmap.org/ncat )
@@ -48,14 +48,14 @@ telnet -s <sourceaddress> <destination> <port>
 $ dig AAAA google.com +short
 2607:f8b0:4005:80e::200e
 $ ip route get to 2607:f8b0:4005:813::200e
-2607:f8b0:4005:813::200e via 2620:10d:xxxx:xxx dev eth0 src 2620:10d:xxxx:xxxx metric 1 pref medium
+2607:f8b0:4005:813::200e via 2001:db8:xxxx:xxx dev eth0 src 2001:db8:xxxx:xxxx metric 1 pref medium
 ```
 
 ## Check IPv6 default route
 
 ```
 ip -6 route list default
-default via 2620:10d:xxxxxxxx dev eth0 metric 1 pref medium
+default via 2001:db8:xxxxxxxx dev eth0 metric 1 pref medium
 default via fe80::200:xxxxxxx dev eth0 proto ra metric 1024 expires 466sec hoplimit 64 pref high
 ```
 
