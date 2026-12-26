@@ -43,6 +43,25 @@ These notes use OpenCode 2.2.5. The leader key is `Ctrl+X`: press and release it
 The arrays retain OpenCode's default shortcuts and add the leader alternatives. The leader-based bindings avoid relying on `Ctrl+Tab` or `Alt+Up`/`Alt+Down` in Terminator.
 
 
+## Remote Control
+
+In OpenCode V2, `opencode pair` is the closest equivalent to Claude Code’s Remote Control. It connects a browser or the OpenCode app to the server running on your machine, so your files, sessions, and tool execution stay there.
+
+Run this on the machine hosting your project:
+
+```
+cd /path/to/project
+opencode pair --remote
+```
+
+Then:
+
+- Confirm the prompt about exposing the server through OpenTunnel.
+- Open the printed link in your browser, or scan the QR code with the OpenCode app.
+- Control your OpenCode sessions through the web interface.
+
+The remote connection is end-to-end encrypted and password-protected. Pairing links are single-use and expire after five minutes; an authenticated browser session lasts 30 days.
+
 ## Authenticate MCPs using interactive OAuth
 
 ```
