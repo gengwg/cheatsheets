@@ -191,7 +191,7 @@ Vagrant:
 * Unknown configuration section 'hostmanager'.
 
 ===>
-vgeng@vgeng:/projects/puppet_foreman/mz_twemproxy$ vagrant plugin install vagrant-hostmanager
+vgeng@vgeng:/projects/puppet_foreman/my_twemproxy$ vagrant plugin install vagrant-hostmanager
 
 The SSH command responded with a non-zero exit status. Vagrant
 assumes that this means the command failed. The output for this command
@@ -203,18 +203,18 @@ vagrant up
 twice...
 Seems only able to provision centos7 well for now.
 
-vgeng@vgeng:/projects/puppet_foreman/mz_twemproxy$ vagrant ssh
+vgeng@vgeng:/projects/puppet_foreman/my_twemproxy$ vagrant ssh
 This command requires a specific VM name to target in a multi-VM environment.
 ===>
-vgeng@vgeng:/projects/puppet_foreman/mz_twemproxy$ vagrant ssh centos7
+vgeng@vgeng:/projects/puppet_foreman/my_twemproxy$ vagrant ssh centos7
 
 ------------------
 vagrant destroy -f
 yeah, if you rename the vm
 it might not destory 
 -----------------------------
-==> foreman-centos: Error: Evaluation Error: Error while evaluating a Function Call, Could not find class ::mz_yum for foreman-centos.vagrant.local at /tmp/vagrant-puppet/manifests-cc5378cfa08822ef3c3537e75c93247c/init.pp:6:1 on node foreman-centos.vagrant.local
-==> foreman-centos: Error: Evaluation Error: Error while evaluating a Function Call, Could not find class ::mz_yum for foreman-centos.vagrant.local at /tmp/vagrant-puppet/manifests-cc5378cfa08822ef3c3537e75c93247c/init.pp:6:1 on node foreman-centos.vagrant.local
+==> foreman-centos: Error: Evaluation Error: Error while evaluating a Function Call, Could not find class ::my_yum for foreman-centos.vagrant.local at /tmp/vagrant-puppet/manifests-cc5378cfa08822ef3c3537e75c93247c/init.pp:6:1 on node foreman-centos.vagrant.local
+==> foreman-centos: Error: Evaluation Error: Error while evaluating a Function Call, Could not find class ::my_yum for foreman-centos.vagrant.local at /tmp/vagrant-puppet/manifests-cc5378cfa08822ef3c3537e75c93247c/init.pp:6:1 on node foreman-centos.vagrant.local
 ===>
 In Vagrantfile, add:
  30     puppet.module_path = "spec/fixtures/modules/"
@@ -223,8 +223,8 @@ In Vagrantfile, add:
 Providers, such as VirtualBox, VMWare, Amazon AWS, and Digital Ocean, are the services where your virtual environment will be created and hosted. 
 Provisioners are tools that allow you to quickly configure your server to your exact requirements. The two most common provisioners used with Vagrant are Puppet and Chef.
 -------
-vgeng@vgeng:~/vagrant/mzbox$ vagrant init mzcentos7 http://boxes.example.com/centos71-mz-puppet3.8.1-1.0.18.box
-vgeng@vgeng:~/vagrant/mzbox$ vagrant up
+vgeng@vgeng:~/vagrant/mybox$ vagrant init mycentos7 http://boxes.example.com/centos71-my-puppet3.8.1-1.0.18.box
+vgeng@vgeng:~/vagrant/mybox$ vagrant up
 ------------------
 8/19/15
 
@@ -264,11 +264,11 @@ vgeng@vgeng:~/vagrant/rebox$ vagrant package --output ubuntu1204-puppet3.8.2-1.0
 vagrant package --base SPECIFIC_NAME_FOR_VM --output /yourfolder/OUTPUT_BOX_NAME.box
 
 # upload box to repo server
-root@repo-1-001:/repodata/repo/boxes/public# wget https://googledrive.com/host/0ByvYVln9b5A-flBKNTRUcnNhN1F1ZHBFY25YWm90Qm1vNzFDXzhFckNjdkxpTjVCRzVWWDA/ubuntu1204-puppet3.8.2-1.0.18.box
+root@myserver:/repodata/repo/boxes/public# wget https://files.example.com/ubuntu1204-puppet3.8.2-1.0.18.box
 
 # boxes location
 vgeng@vgeng:~$ ls .vagrant.d/boxes/
-vgeng@vgeng:~$ ls .vagrant.d/boxes/http\:-VAGRANTSLASH--VAGRANTSLASH-boxes.example.com-VAGRANTSLASH-centos71-mz-puppet3.8.1-1.0.18.box/0/virtualbox/
+vgeng@vgeng:~$ ls .vagrant.d/boxes/http\:-VAGRANTSLASH--VAGRANTSLASH-boxes.example.com-VAGRANTSLASH-centos71-my-puppet3.8.1-1.0.18.box/0/virtualbox/
 Vagrantfile         box.ovf             centos71-disk1.vmdk metadata.json
 --------------------------
 Vagrant experienced a version conflict with some installed plugins!
@@ -304,7 +304,7 @@ vgeng@vgeng:~$ gem uninstall vagrant-wrapper
 ---------------
 # to use hiera in vagrant
 
-vgeng@vgeng:/projects/puppet_foreman/mz_php$ cat .vagrant_puppet/init.pp
+vgeng@vgeng:/projects/puppet_foreman/my_php$ cat .vagrant_puppet/init.pp
 # Exec['/usr/bin/apt-get update || true'] -> Package <| |>
 # Exec {
 #   path => '/usr/bin:/usr/sbin:/bin'
