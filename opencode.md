@@ -56,11 +56,18 @@ opencode pair --remote
 
 Then:
 
-- Confirm the prompt about exposing the server through OpenTunnel.
+- Confirm the prompt about exposing the server through OpenTunnel (first time only).
 - Open the printed link in your browser, or scan the QR code with the OpenCode app.
 - Control your OpenCode sessions through the web interface.
 
-The remote connection is end-to-end encrypted and password-protected. Pairing links are single-use and expire after five minutes; an authenticated browser session lasts 30 days.
+The remote connection is end-to-end encrypted and password-protected. Pairing links are single-use and expire after five minutes.
+
+Paired devices stay signed in until you change the server password, which signs every session out (browser cookies expire after 400 days). Remote access also stays on after pairing. To undo either:
+
+```
+opencode service set password <new-password>  # signs out every paired device
+opencode service set remote false             # turns remote access off
+```
 
 ## Authenticate MCPs using interactive OAuth
 
