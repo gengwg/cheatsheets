@@ -106,8 +106,16 @@ agent tree
 
 agent swarm + /goal
 
+12/26/26
+
+Moe modesl uses nccl.
+new replica 10s of minutes
+warm start minutes
+post training 256 GPUs
+multi node inference
 
 ## Metrics:
+
 - TTFT
 - E2E latency
 - Throughput (tokens/sec)
