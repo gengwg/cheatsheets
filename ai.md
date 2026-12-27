@@ -106,8 +106,16 @@ agent tree
 
 agent swarm + /goal
 
+12/26/26
+
+MoE models use NCCL.
+new replica: tens of minutes
+warm start: minutes
+post training: 256 GPUs
+multi-node inference
 
 ## Metrics:
+
 - TTFT
 - E2E latency
 - Throughput (tokens/sec)
