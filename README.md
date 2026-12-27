@@ -72,6 +72,8 @@ optimized for fast lookup over long-form documentation.
 [Docker](docker.md) ·
 [Podman](podman.md) ·
 [Kubernetes](k8s.md) ·
+[kubespray](kubespray.md) ·
+[minikube](minikube.md) ·
 [Harbor](harbor.md) ·
 [Slurm](slurm.md) ·
 [Vagrant](vagrant.md) ·
