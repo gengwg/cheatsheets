@@ -69,6 +69,8 @@ opencode service set password <new-password>  # signs out every paired device
 opencode service set remote false             # turns remote access off
 ```
 
+Run both from a normal terminal, not inside OpenCode: `service set` stops the background service before it saves, so from inside a session the setting can be lost ([#58220](https://github.com/anomalyco/opencode/issues/58220), seen in the 2.6.7 source). Start the service again with `opencode service start`.
+
 ## Authenticate MCPs using interactive OAuth
 
 ```
