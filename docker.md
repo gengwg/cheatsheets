@@ -163,7 +163,7 @@ How to change the docker image installation directory
 ```
 # cat /etc/docker/daemon.json 
 {
-        "graph": "/home/gengwg/docker"
+        "data-root": "/home/gengwg/docker"
 }
 ```
 
@@ -340,10 +340,10 @@ $ cat daemon.json
 $ docker login harbor.my.com
 Username: user
 Password:
-Error response from daemon: Get "https://harbor.my.com/v2/": Get "https://harbor-msec-snc.my.com/service/token?account=user&client_id=docker&offline_token=true&service=harbor-registry": net/http: request canceled (Client.Timeout exceeded while awaiting headers) (Client.Timeout exceeded while awaiting headers)
+Error response from daemon: Get "https://harbor.my.com/v2/": Get "https://harbor.my.com/service/token?account=user&client_id=docker&offline_token=true&service=harbor-registry": net/http: request canceled (Client.Timeout exceeded while awaiting headers) (Client.Timeout exceeded while awaiting headers)
 
 $ docker pull harbor.my.com/myns/blender3.0:v93
-Error response from daemon: Head "https://harbor.my.com/v2/frl_gemini/blender3.0_ex/manifests/v93": Get "https://harbor-msec-snc.my.com/service/token?account=user&scope=repository%3Afrl_gemini%2exlender3.0_ex%3Apull&service=harbor-registry": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+Error response from daemon: Head "https://harbor.my.com/v2/myns/blender3.0/manifests/v93": Get "https://harbor.my.com/service/token?account=user&scope=repository%3Amyns%2Fblender3.0%3Apull&service=harbor-registry": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
 ```
 
 This could be many reasons. YMMV. Try some of below see if any of them works:

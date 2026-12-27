@@ -108,11 +108,11 @@ agent swarm + /goal
 
 12/26/26
 
-Moe modesl uses nccl.
-new replica 10s of minutes
-warm start minutes
-post training 256 GPUs
-multi node inference
+MoE models use NCCL.
+new replica: tens of minutes
+warm start: minutes
+post training: 256 GPUs
+multi-node inference
 
 ## Metrics:
 

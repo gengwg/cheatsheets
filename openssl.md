@@ -67,23 +67,14 @@ X509v3 Subject Alternative Name:
 
 https://ma.ttias.be/openssl-validate-that-certificate-matches-signs-the-private-key/
 
-If you md5sum the certs directly, they look different (possibly due to newline char different. i'm not sure why).
+Compare the public key in each. This works for RSA and EC:
 
 ```
-# md5sum service-account.pem
-7f26fa5b042f64d57faa3a35ac07b049  service-account.pem
-# md5sum ~/service-account.pem
-b363e6adf6da897360bf2eecc125490e  /root/service-account.pem
+openssl x509 -noout -pubkey -in cert.pem | openssl sha256
+openssl pkey -pubout -in key.pem | openssl sha256
 ```
 
-Correct way to validate they are the same is:
-
-```
-# openssl rsa -noout -modulus -in service-account.pem  2> /dev/null | openssl md5
-(stdin)= d41d8cd98f00b204e9800998ecf8427e
-# openssl rsa -noout -modulus -in ~/service-account.pem  2> /dev/null | openssl md5
-(stdin)= d41d8cd98f00b204e9800998ecf8427e
-```
+The two hashes must be equal. Don't hide errors with `2> /dev/null`: if both commands fail, both hash empty input and "match" (MD5 `d41d8cd98f00b204e9800998ecf8427e`, SHA-256 `e3b0c442...`).
 
 ### Inspect PEM with multiple certificates
 

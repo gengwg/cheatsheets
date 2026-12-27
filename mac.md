@@ -380,13 +380,13 @@ On Mac:
 Modify the url to the above server IP, where you set up a HTTP server.
 ```
   # url 'http://sourceforge.net/projects/sshpass/files/sshpass/1.06/sshpass-1.06.tar.gz'
-  url 'http://10.93.81.178:8000/sshpass-1.06.tar.gz'
+  url 'http://192.168.1.10:8000/sshpass-1.06.tar.gz'
 
 ```
 Brew local install.
 ```
 $ brew install ./sshpass.rb
-==> Downloading http://10.93.81.178:8000/sshpass-1.06.tar.gz
+==> Downloading http://192.168.1.10:8000/sshpass-1.06.tar.gz
 ...
 ```
 

@@ -133,9 +133,9 @@ Wed Oct 12 10:48:01 PDT 2022
 
 To stop the systemd timer:
 
-```
-# seems disable doesn't work
+`disable` only removes the enablement symlink; the active timer keeps firing. Stop it too, or do both with `systemctl --user disable --now backup-k8s.timer`:
 
+```
 $ systemctl --user disable backup-k8s.timer
 Removed "/home/gengwg/.config/systemd/user/timers.target.wants/backup-k8s.timer".
 $ systemctl --user list-timers backup-k8s.timer
@@ -144,8 +144,6 @@ Tue 2022-10-18 00:00:00 PDT 5h 48min left Mon 2022-10-17 00:00:04 PDT 18h ago ba
 
 1 timers listed.
 Pass --all to see loaded but inactive timers, too.
-
-# had to stop it
 
 $ systemctl --user stop backup-k8s.timer
 $ systemctl --user list-timers backup-k8s.timer
@@ -174,7 +172,7 @@ TriggeredBy: ● backup-k8s.timer # not sure why it still says triggered by time
       Tasks: 26
      Memory: 22.1M
         CPU: 981ms
-     CGroup: /user.slice/user-193433.slice/user@193433.service/app.slice/backup-k8s.service
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/backup-k8s.service
              ├─1320155 /bin/bash /home/gengwg/bin/backup-k8s.sh
              ├─1320157 bash ./kube-dump all -d mybackup
 ....
@@ -353,7 +351,7 @@ Verify you can tail log from the new location:
 And it's not in syslog any more! 
 
 ```
-[root@pit103-hpcc-kubenode113 kubernetes]# tail -f /var/log/messages | grep kubelet
+# tail -f /var/log/messages | grep kubelet
 ^C
 ```
 

@@ -43,7 +43,35 @@ These notes use OpenCode 2.2.5. The leader key is `Ctrl+X`: press and release it
 The arrays retain OpenCode's default shortcuts and add the leader alternatives. The leader-based bindings avoid relying on `Ctrl+Tab` or `Alt+Up`/`Alt+Down` in Terminator.
 
 
-## Authenticat MCPs using interactive OAuth
+## Remote Control
+
+In OpenCode V2, `opencode pair` is the closest equivalent to Claude Code’s Remote Control. It connects a browser or the OpenCode app to the server running on your machine, so your files, sessions, and tool execution stay there.
+
+Run this on the machine hosting your project:
+
+```
+cd /path/to/project
+opencode pair --remote
+```
+
+Then:
+
+- Confirm the prompt about exposing the server through OpenTunnel (first time only).
+- Open the printed link in your browser, or scan the QR code with the OpenCode app.
+- Control your OpenCode sessions through the web interface.
+
+The remote connection is end-to-end encrypted and password-protected. Pairing links are single-use and expire after five minutes.
+
+Paired devices stay signed in until you change the server password, which signs every session out (browser cookies expire after 400 days). Remote access also stays on after pairing. To undo either:
+
+```
+opencode service set password <new-password>  # signs out every paired device
+opencode service set remote false             # turns remote access off
+```
+
+Run both from a normal terminal, not inside OpenCode: `service set` stops the background service before it saves, so from inside a session the setting can be lost ([#58220](https://github.com/anomalyco/opencode/issues/58220), seen in the 2.6.7 source). Start the service again with `opencode service start`.
+
+## Authenticate MCPs using interactive OAuth
 
 ```
 opencode mcp auth notion
@@ -151,7 +179,7 @@ Verify all connected:
 │      npx -y @upstash/context7-mcp
 │
 ●  ✓ filesystem connected
-│      npx -y @modelcontextprotocol/server-filesystem /home/gengwg/Aranya
+│      npx -y @modelcontextprotocol/server-filesystem /home/gengwg/myfiles
 │
 ●  ✓ pdf connected
 │      npx -y @modelcontextprotocol/server-pdf --stdio

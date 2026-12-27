@@ -1,6 +1,3 @@
-Refine my notes for Pytorch Conference 2024. separate them into sections when necesary. keep all URLs. Use bulletpoints when possible.
-
-
 # Pytorch Conference 2024
 
 Takeaways

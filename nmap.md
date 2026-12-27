@@ -37,11 +37,11 @@ nmap -Pn  --script resolveall --script-args newtargets,resolveall.hosts=gwg.exam
 Starting Nmap 6.40 ( http://nmap.org ) at 2017-07-26 12:49 PDT
 Pre-scan script results:
 | resolveall:
-|   Host 'opscnt-customer-crm.oneops.walmart.com' resolves to:
-|     10.9.224.241
-|     10.9.196.93
+|   Host 'gwg.example.com' resolves to:
+|     192.0.2.10
+|     192.0.2.11
 |_  Successfully added 2 new targets
-Nmap scan report for 10.9.224.241
+Nmap scan report for 192.0.2.10
 Host is up (0.0028s latency).
 Not shown: 997 filtered ports
 PORT     STATE  SERVICE
@@ -49,7 +49,7 @@ PORT     STATE  SERVICE
 8443/tcp closed https-alt
 8888/tcp open   sun-answerbook
 
-Nmap scan report for 10.9.196.93
+Nmap scan report for 192.0.2.11
 Host is up (0.00051s latency).
 Not shown: 997 filtered ports
 PORT     STATE  SERVICE
@@ -64,16 +64,16 @@ Usually the reason a port will appear as closed is that there is a no service li
 
 ```
 Starting Nmap 6.40 ( http://nmap.org ) at 2017-07-26 12:03 PDT
-Nmap scan report for xyz.abc.com (10.9.196.93)
+Nmap scan report for xyz.abc.com (192.0.2.11)
 Host is up (0.00056s latency).
-Other addresses for xyz.abc.com (not scanned): 10.9.224.241
+Other addresses for xyz.abc.com (not scanned): 192.0.2.10
 Not shown: 997 filtered ports
 PORT     STATE  SERVICE
 22/tcp   open   ssh
 8443/tcp closed https-alt
 8888/tcp closed sun-answerbook
 
-Nmap scan report for 10.65.200.121
+Nmap scan report for 192.0.2.20
 Host is up (0.052s latency).
 Not shown: 997 filtered ports
 PORT    STATE  SERVICE

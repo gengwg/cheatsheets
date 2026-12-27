@@ -11,5 +11,5 @@ Some common options used with rsync commands
 
 ### Mirror a remote folder with local
 ```
-rsync -avzh  --delete 10.117.137.70:/opt/sensu/embedded/bin/ ./bin/
+rsync -avzh  --delete myserver:/opt/sensu/embedded/bin/ ./bin/
 ```
