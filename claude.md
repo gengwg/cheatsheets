@@ -86,7 +86,11 @@ skills primarily focused on instuctions as markdown rather than tools.
   - script itself is out of context.
   - works in home dir (all projects) or one projet only
 
+## Get current session id
 
+```
+! echo "$CLAUDE_CODE_SESSION_ID"
+```
 
 ## Print mode
 
